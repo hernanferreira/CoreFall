@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070e1b" />
+    <title>Corefall · The Eight Rings</title>
+  </head>
+  <body class="at-port">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="hud">
+      <div class="top">
+        <div>
+          <div class="brand">◈ CORE<strong>FALL</strong></div>
+          <div class="sub" id="deckName">Outer Dock</div>
+        </div>
+        <div class="panel status">
+          <div class="label">Gravity</div>
+          <div class="value" id="mode">Active</div>
+          <div class="bar"><i id="timer"></i></div>
+          <div class="sub" id="count">SHIFT IN 15.0 S</div>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="panel">
+          <div class="label">Shield</div>
+          <div class="hearts" id="shields"></div>
+          <div class="hint"><b>← →</b> move &nbsp; <b>SPACE</b> boost</div>
+        </div>
+        <div class="panel progress">
+          <div class="label" id="ringLabel">Ring 01</div>
+          <div class="value" id="distance">0%</div>
+          <div class="bar"><i id="progress"></i></div>
+        </div>
+      </div>
+    </div>
+    <div id="touchControls" aria-label="Touch controls" hidden>
+      <button data-action="ArrowLeft" aria-label="Move left">◀</button>
+      <button data-action="ArrowRight" aria-label="Move right">▶</button>
+      <button data-action="Space" aria-label="Jump or boost">Boost</button>
+    </div>
+    <div class="toast hidden" id="toast"></div>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <div class="eyebrow">ORBITAL MISSION</div>
+        <h1>CORE<span>FALL</span></h1>
+        <p>
+          Gravity is failing. Eight rings stand between you and the control
+          room. Follow the exit lights to the second pivot in each ring, then
+          bring the ship back online.
+        </p>
+        <div class="control-guide">
+          <kbd>←</kbd> <kbd>→</kbd> Move <span>·</span> <kbd>Space</kbd> Jump or
+          boost
+        </div>
+        <button id="start">Start mission</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

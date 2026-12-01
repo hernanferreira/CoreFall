@@ -1,0 +1,620 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+:root {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: #f5f8ff;
+  background: #080b20;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.scene {
+  position: fixed;
+  inset: 0;
+}
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  padding: 28px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+}
+.brand strong {
+  color: #a9f9d5;
+}
+.sub {
+  font-size: 11px;
+  color: #a2aaca;
+  letter-spacing: 0.14em;
+  margin-top: 6px;
+}
+.panel {
+  background: #151b3bbd;
+  border: 1px solid #ffffff25;
+  border-radius: 16px;
+  padding: 13px 18px;
+  backdrop-filter: blur(12px);
+}
+.status {
+  text-align: right;
+  min-width: 190px;
+}
+.label {
+  font-size: 10px;
+  color: #a9b4d6;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.value {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.bar {
+  width: 160px;
+  height: 5px;
+  border-radius: 5px;
+  background: #ffffff22;
+  margin-top: 9px;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: #8af6cb;
+  width: 100%;
+  transition: width 0.1s linear;
+}
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 10px;
+}
+.hearts {
+  color: #ff99ad;
+  font-size: 22px;
+  letter-spacing: 4px;
+}
+.hint {
+  font-size: 12px;
+  color: #c2cae2;
+  line-height: 1.7;
+}
+.keys {
+  color: white;
+  font-weight: 700;
+}
+.progress {
+  width: 230px;
+}
+.progress .bar {
+  width: 100%;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #080b20b8;
+  backdrop-filter: blur(8px);
+  padding: 20px;
+}
+.card {
+  width: min(540px, 100%);
+  border: 1px solid #ffffff2c;
+  background: #151a37ed;
+  border-radius: 24px;
+  padding: 38px;
+  box-shadow: 0 24px 100px #0008;
+}
+.eyebrow {
+  color: #8af6cb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.card h1 {
+  font-size: clamp(35px, 7vw, 58px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  margin: 14px 0;
+}
+.card p {
+  color: #c0cae1;
+  line-height: 1.6;
+}
+.card button {
+  pointer-events: auto;
+  background: #9bffd4;
+  color: #102b30;
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 24px;
+  font: 700 14px inherit;
+  cursor: pointer;
+  margin-top: 12px;
+}
+.card button:hover {
+  background: white;
+}
+.hidden {
+  display: none;
+}
+.toast {
+  position: fixed;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: white;
+  text-shadow: 0 2px 20px #000;
+  pointer-events: none;
+  font-size: clamp(24px, 5vw, 54px);
+}
+@media (max-width: 600px) {
+  .hud {
+    padding: 16px;
+  }
+  .status {
+    min-width: 145px;
+  }
+  .bar {
+    width: 120px;
+  }
+  .hint {
+    font-size: 10px;
+  }
+  .progress {
+    width: 140px;
+  }
+  .card {
+    padding: 25px;
+  }
+}
+body.intro-active .hud {
+  opacity: 0;
+}
+.hud {
+  transition: opacity 0.6s ease;
+}
+.intro-active .toast {
+  top: auto;
+  bottom: 9%;
+  width: 100%;
+  text-align: center;
+  font-size: clamp(11px, 1.5vw, 16px);
+  letter-spacing: 0.3em;
+  color: #d0e9f2;
+}
+/* The flight deck opens on the live exterior shot. Keep copy in the shadowed margin. */
+body.at-port .hud {
+  visibility: hidden;
+}
+.at-port .overlay {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: clamp(24px, 6vw, 104px);
+  backdrop-filter: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 8, 17, 0.86),
+      rgba(5, 10, 21, 0.5) 32%,
+      transparent 64%
+    ),
+    linear-gradient(0deg, rgba(3, 6, 15, 0.65), transparent 42%);
+}
+.at-port .card {
+  padding: 0;
+  max-width: clamp(350px, 37vw, 610px);
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.at-port h1 {
+  font-size: clamp(3.6rem, 7vw, 8rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.085em;
+  margin: 0.16em 0 0.28em;
+}
+.at-port h1 span {
+  color: #a8ffdf;
+}
+.card h1 span {
+  color: #a8ffdf;
+}
+.at-port .eyebrow {
+  letter-spacing: 0.28em;
+  color: #beeade;
+}
+.at-port .card p {
+  max-width: 36ch;
+  color: #dee7ee;
+  font-size: clamp(1rem, 1.3vw, 1.25rem);
+  margin-bottom: 1.4em;
+}
+.control-guide {
+  font-size: 0.84rem;
+  color: #c5ced9;
+  line-height: 2;
+}
+.control-guide span {
+  margin: 0 0.4em;
+}
+kbd {
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid #8593a778;
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+}
+.card button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.9em 1.7em;
+}
+.at-port .card button {
+  margin-top: 1.5em;
+}
+.toast {
+  top: 20%;
+  font-size: clamp(0.9rem, 1.9vw, 1.4rem);
+  text-align: center;
+  width: max-content;
+  max-width: 90vw;
+}
+.intro-active .toast {
+  top: auto;
+  bottom: 7%;
+  width: 100%;
+  font-size: clamp(0.72rem, 1.3vw, 1rem);
+}
+@media (max-width: 680px), (max-height: 500px) {
+  .at-port .overlay {
+    padding: 20px 24px;
+  }
+  .at-port .card p {
+    margin: 0.6em 0;
+  }
+  .at-port .card button {
+    margin-top: 0.6em;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .at-port .overlay {
+    background: linear-gradient(
+      0deg,
+      #070b15 3%,
+      #080e1bc9 35%,
+      transparent 65%
+    );
+  }
+}
+.repair-room .overlay {
+  background:
+    radial-gradient(ellipse at 50% 78%, #245165 0%, transparent 49%),
+    repeating-linear-gradient(90deg, #091620 0 10%, #1c3341 10.3%, #0a1821 11%);
+  perspective: 800px;
+}
+.repair-room .card {
+  border: 3px solid #517484;
+  border-bottom: 12px solid #253b49;
+  background: linear-gradient(165deg, #182e40, #071722);
+  box-shadow:
+    0 0 0 8px #0b141e,
+    0 28px 75px #000a;
+}
+.switches {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.switches button {
+  font-size: 0.85rem;
+  padding: 0.75rem;
+}
+.switches button:focus {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.repair-room .overlay {
+  background: linear-gradient(0deg, #04122099, transparent 60%);
+  align-items: flex-end;
+  padding-bottom: 3vh;
+}
+.repair-room .card {
+  padding: 1rem 2rem;
+}
+.repair-room .card h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+#touchControls:not([hidden]) {
+  display: flex;
+  position: fixed;
+  z-index: 8;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: max(10px, env(safe-area-inset-left));
+  right: max(10px, env(safe-area-inset-right));
+  gap: 8px;
+  pointer-events: none;
+}
+#touchControls button {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  min-width: 54px;
+  height: 48px;
+  border: 1px solid #8de8de;
+  border-radius: 14px;
+  color: white;
+  background: #102d40e6;
+  font: bold 1rem system-ui;
+}
+#touchControls button:last-child {
+  margin-left: auto;
+  padding-inline: 18px;
+}
+#touchControls button:active {
+  background: #226b70;
+}
+body:has(#touchControls:not([hidden])) .bottom {
+  transform: translateY(-55px);
+}
+body:has(#touchControls:not([hidden])) .hint {
+  display: none;
+}
+.history {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  color: #d8e5ed;
+}
+.history summary {
+  cursor: pointer;
+}
+.history ol {
+  margin: 0.3rem 0;
+  padding-left: 1.6rem;
+}
+.at-port .overlay {
+  overflow-y: auto;
+}
+.at-port .card {
+  margin-block: auto 0;
+}
+.card .back-menu {
+  margin-left: 0.5rem;
+  background: #344659;
+  color: white;
+}
+.repair-room .hud {
+  visibility: hidden;
+}
+.repair-room .overlay {
+  display: block;
+  padding: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #07121cbc, transparent 34%);
+  backdrop-filter: none;
+}
+.repair-room .card {
+  position: static;
+  margin: 12px auto;
+  text-align: center;
+  width: max-content;
+  max-width: 98vw;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  text-shadow: 0 2px 5px #000;
+}
+.repair-room .card h1 {
+  font-size: clamp(1.15rem, 3vw, 2.1rem);
+  margin: 0.2rem;
+}
+.repair-room .card p {
+  margin: 0.15rem;
+}
+.repair-room .switches button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 0.45rem 0.3rem;
+  width: clamp(64px, 15vw, 134px);
+  min-height: 44px;
+  border-radius: 5px;
+  background: #132939ed;
+  color: white;
+  border: 1px solid #8db0c4;
+  font-size: clamp(0.68rem, 1.7vw, 0.95rem);
+}
+@media (any-pointer: coarse), (min-width: 600px) {
+  #touchControls button[data-action^='Arrow'] {
+    width: clamp(80px, 11vw, 112px);
+    height: clamp(72px, 10vh, 88px);
+    font-size: 1.6rem;
+  }
+  #touchControls:not([hidden]) {
+    gap: 14px;
+  }
+  body:has(#touchControls:not([hidden])) .bottom {
+    transform: translateY(-88px);
+  }
+}
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.7rem 0;
+  font-size: 0.85rem;
+}
+.volume input {
+  accent-color: #9bffd4;
+}
+.suit-list {
+  display: grid;
+  gap: 0.3rem;
+}
+.suit-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  background: #17283a;
+  border: 1px solid #5a788e;
+  color: white;
+  text-align: left;
+}
+.suit-list button:disabled {
+  opacity: 0.76;
+  cursor: default;
+}
+.suit-list strong {
+  margin-left: auto;
+  font-size: 0.8rem;
+}
+.suit-list i {
+  display: block;
+  width: 28px;
+  height: 30px;
+  border: 6px solid var(--shell);
+  border-bottom-width: 10px;
+  border-radius: 48% 48% 35% 35%;
+  background: var(--glass);
+  box-shadow: 3px 2px var(--pack);
+}
+.at-port .card:has(.suit-list) {
+  margin: auto 0;
+  max-height: 100%;
+  overflow: auto;
+}
+.at-port .suit-list button {
+  margin-top: 0;
+}
+.fitting .overlay {
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 2vw, 32px);
+  background: #08121e;
+}
+.fitting .card:has(.suit-list) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(220px, 1fr);
+  max-width: 880px;
+  width: 100%;
+  height: min(520px, 94dvh);
+  margin: auto;
+  overflow: auto;
+  background: #132334;
+  border: 1px solid #375062;
+  border-radius: 18px;
+}
+.fitting-stage {
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+.fitting-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.fitting-panel {
+  padding: clamp(10px, 2vw, 25px);
+  overflow-y: auto;
+}
+.fitting-panel h1 {
+  font-size: clamp(1.7rem, 4vw, 3.4rem);
+}
+.fitting-panel .suit-list button {
+  border-left: 5px solid var(--shell);
+  min-height: 40px;
+}
+.fitting-panel .suit-list button[aria-pressed='true'] {
+  background: #2b4757;
+  border-color: var(--shell);
+}
+.fitting-panel .purchase:disabled {
+  background: #34495a;
+  color: #c0cfda;
+}
+.fitting-panel .back-menu,
+.fitting-panel .purchase {
+  margin: 8px 4px 0 0;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+}
+@media (max-aspect-ratio: 4/5) {
+  .fitting .card:has(.suit-list) {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(170px, 42%) 1fr;
+    height: 94dvh;
+  }
+  .fitting-panel .suit-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fitting-panel .suit-list button {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .fitting-panel .suit-list strong {
+    margin-left: 0;
+  }
+}
+.pilot-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0.5rem 0;
+  padding: 0;
+  border: none;
+}
+.pilot-picker legend {
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+  color: #bcd0df;
+}
+.at-port .pilot-picker button {
+  margin: 0;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.8rem;
+  border: 1px solid #57748a;
+  color: white;
+  background: #1a3044;
+}
+.pilot-picker button[aria-pressed='true'] {
+  background: #aadfd2;
+  color: #10252d;
+  border-color: #aadfd2;
+}
